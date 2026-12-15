@@ -1,5 +1,7 @@
-import TorusLRAT.PeelingSoundness
-import TorusLRAT.WitnessesAndQuotient
+module
+
+public import TorusLRAT.PeelingSoundness
+public import TorusLRAT.WitnessesAndQuotient
 
 /-!
 # Root Library for `TorusLRAT`: Certified 2D/3D Torus Reducible Bounds, SAT Soundness, and `(ℤ/15)²` Rigidity

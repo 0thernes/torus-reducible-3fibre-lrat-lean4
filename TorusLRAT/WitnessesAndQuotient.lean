@@ -1,4 +1,6 @@
-import TorusLRAT.PeelingSoundness
+module
+
+public import TorusLRAT.PeelingSoundness
 
 /-!
 # Certified 2D/3D Torus Reducible Witnesses, Group SAT Soundness Instances, and `(ℤ/15)²` Quotient Rigidity
@@ -33,6 +35,8 @@ Zero-Mathlib, zero-`sorry`, zero-`admit`, zero-`native_decide` Lean 4.35.0 proof
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
+
+@[expose] public section
 
 namespace TorusLRAT
 

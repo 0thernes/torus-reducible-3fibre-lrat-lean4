@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+
+version: "v0.4"
+
+project:
+  name: "Unconditional Parallel-Peeling SAT Soundness, Certified 2D/3D Torus Reducible Witnesses, and (Z/15Z)^2 Quotient Rigidity in Zero-Mathlib Lean 4.35.0"
+  description: >-
+    Zero-Mathlib Lean 4.35.0 formalization of four theorems on midpoint-reducible sets in
+    finite odd-order discrete tori (used in Elsholtz-Roth lower-bound towers for 3-AP-free
+    sets): (1) unconditional parallel-peeling round bound proving every reducible subset of
+    size K >= 2 in any finite irreflexive midpoint system empties within R = K - 1 rounds;
+    (2) unconditional translation-to-0 SAT soundness on (Z/5Z)^2 (K = 11, R = 10) and
+    (Z/3Z)^3 (K = 10, R = 9), formally bridging mathematical reducibility to our external
+    HOL4/cake_lpr-verified UNSAT LRAT proofs of M(5,2) = 10 and M(3,3,3) = 9; (3) exact
+    kernel-certified maximal reducible witnesses of sizes 10 in (Z/5Z)^2, 9 in (Z/3Z)^3,
+    28 in Z/3Z x (Z/5Z)^2, and 26 in Z/3Z x Z/3Z x Z/9Z (showing 26/81 > 25/81); and
+    (4) quotient rigidity on (Z/15Z)^2 proving M(15,2) <= 82 from the (10, 28) fibre/line
+    caps, completely classifying size 82 into (10, 9^8) or collinear (10, 10, 8, 9^6), and
+    bounding size 81 to at most three size-10 fibres. Does not solve Erdos Problem #142.
+  authors:
+    - "Alexander Stephen Donahue"
+  responsible_maintainers:
+    - "Alexander Stephen Donahue"
+  license: "Apache-2.0"
+  orcid: "0009-0006-8168-9648"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "11B25"
+    - "05D10"
+    - "03B35"
+    - "68V15"
+
+sources:
+  - title: "HOL4/cake_lpr-Certified 2D/3D Torus Reducible Bounds, Exact 3-Fibre Obstructions, Unconditional SAT Soundness, and (Z/15Z)^2 Quotient Rigidity"
+    authors:
+      - "Alexander Stephen Donahue"
+    id: "https://doi.org/10.5281/zenodo.25246178"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original formalization and preprint proving unconditional parallel-peeling SAT
+      soundness, exact 2D/3D reducible witnesses, and (Z/15Z)^2 quotient rigidity.
+  - title: "A tower of reducible sets and new lower bounds for three-term progression-free sets in F_p^n and in the integers"
+    authors:
+      - "Christian Elsholtz"
+      - "Arnd Roth"
+    id: "https://arxiv.org/abs/2611.40206"
+    type: "article"
+    location: "Discrete torus midpoint-reducible sets and Behrend tower background"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete zero-Mathlib Lean 4.35.0 formalization of four headline theorems in a
+    self-contained zero-import PalomarChallenge.lean (138 lines), discharged in
+    PalomarSolution.lean with zero sorry, zero admit, zero native_decide, and zero custom
+    axioms (strictly within [propext, Classical.choice, Quot.sound], 18 audited declarations
+    in VerifyAxioms.lean). The CNF UNSAT proofs establishing the matching upper bounds
+    M(5,2) <= 10 and M(3,3,3) <= 9 are verified externally by the HOL4/CakeML-verified
+    LRAT checker cake_lpr (certs/z5x5_K11_uncond.lrat and certs/z3x3x3_K10_uncond.lrat),
+    and the 3-fibre upper bounds M(Z/3Z x (Z/5Z)^2) = 28 and M(Z/3Z x Z/3Z x Z/9Z) = 26
+    are verified externally by independent Rust and C++20 orbit engines.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "PalomarChallenge.target_uncond_peeling_round_bound"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarChallenge.target_sat_soundness_z5x5_and_z3x3x3"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarChallenge.target_four_torus_witnesses"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarChallenge.target_torus15_quotient_rigidity"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Lean proves the unconditional SAT soundness reduction, all four lower-bound witnesses,
+    and the (Z/15Z)^2 quotient rigidity consequences of the (10, 28) fibre/line bounds.
+    CNF UNSAT verification of M(5,2) <= 10 and M(3,3,3) <= 9 is performed externally by
+    HOL4/cake_lpr, and 3-fibre exhaustions are performed externally in Rust and C++20.
+
+automation:
+  methods:
+    - method: "manual"
+      prompting_notes: >-
+        Alexander Stephen Donahue directed problem selection, unconditional SAT soundness
+        formulation, quotient-rigidity scoping, and multi-kernel / cake_lpr audit criteria.
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity"
+      tool_setup: >-
+        Zero-Mathlib Lean 4.35.0 (autoImplicit = false), leanchecker, leanchecker-paranoid,
+        con-leche, con-ron, nanoda_bin, CaDiCaL/drat-trim/cake_lpr, Rust 1.94.1, Clang 21.1.8.
+      prompting_notes: >-
+        Assisted with Lean 4.35.0 formalization, SAT/LRAT certificate generation, and C++20
+        orbit verification under human supervision.
+  notes: >-
+    Human-directed, AI-assisted zero-Mathlib formalization verified across six independent
+    Lean kernels plus live HOL4/cake_lpr and independent C++20/Python checks.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Alexander Stephen Donahue"
+  notes: >-
+    Not externally peer-reviewed. All 4 compared Solution theorems and 18 total declarations
+    in VerifyAxioms.lean audit strictly within [propext, Classical.choice, Quot.sound], pass
+    all six independent Lean kernels, and pass Palomar's reusable submission preflight.
+
+acknowledgements: >-
+  Archived on Zenodo (DOI 10.5281/zenodo.25246178) and Software Heritage
+  (swh:1:snp:6d22ab9499a7c01cba6e65cf022b2989081613db).

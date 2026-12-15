@@ -7,10 +7,10 @@
     "PalomarChallenge.target_four_torus_witnesses",
     "PalomarChallenge.target_torus15_quotient_rigidity"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
-  ],
-  "enable_nanoda": true
+  ]
 }

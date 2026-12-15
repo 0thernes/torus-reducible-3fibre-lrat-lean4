@@ -1,3 +1,5 @@
+module
+
 /-!
 # Unconditional Parallel-Peeling Soundness & Translation-to-0 SAT Reduction Theorem
 
@@ -26,6 +28,8 @@ UNSAT-certified SAT encodings (`z5x5_K11_uncond.cnf` and `z3x3x3_K10_uncond.cnf`
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
+
+@[expose] public section
 
 namespace TorusLRAT
 

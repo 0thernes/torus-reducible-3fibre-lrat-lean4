@@ -1,4 +1,7 @@
-import PalomarSolution
+module
+
+public import TorusLRAT
+public import PalomarSolution
 
 /-!
 # Standard Axiom Audit — Pillar 8 (`TorusLRAT` / `PalomarSolution`)
