@@ -1,0 +1,42 @@
+{
+  "author": "Alexander Stephen Donahue",
+  "orcid": "0009-0006-8168-9648",
+  "z5x5": {
+    "exact_M": 10,
+    "count_size_11": 0,
+    "count_size_10": 88000,
+    "orbits_size_10_agl2_5": 9,
+    "count_size_9": 313500,
+    "count_size_8": 421500,
+    "witness_mask": 40391,
+    "witness_elements": [0, 1, 2, 6, 7, 8, 10, 11, 12, 15]
+  },
+  "z3_x_z5x5": {
+    "exact_M": 28,
+    "profile_10_10_10_exists": false,
+    "profile_10_10_9_exists": false,
+    "profile_10_10_8_exists": true,
+    "witness_fibres_masks": [40789, 1381035, 11157794],
+    "witness_f0": [0, 2, 4, 6, 8, 9, 10, 11, 12, 15],
+    "witness_f1": [0, 1, 3, 5, 7, 9, 12, 16, 18, 20],
+    "witness_f2": [1, 5, 8, 14, 17, 19, 21, 23]
+  },
+  "z3x3x3": {
+    "exact_M": 9,
+    "count_size_10": 0,
+    "count_size_9": 2106,
+    "orbits_size_9_aut339": 2,
+    "count_size_8": 63180,
+    "witness_mask": 277657,
+    "witness_elements": [0, 3, 4, 7, 10, 11, 12, 13, 18]
+  },
+  "z3x3x9": {
+    "exact_M": 26,
+    "profile_9_9_9_sols": 0,
+    "profile_9_9_8_sols": 1012,
+    "witness_fibres_masks": [277657, 349211, 8473622],
+    "witness_f0": [0, 3, 4, 7, 10, 11, 12, 13, 18],
+    "witness_f1": [0, 1, 3, 4, 10, 12, 14, 16, 18],
+    "witness_f2": [1, 2, 4, 10, 11, 14, 16, 23]
+  }
+}

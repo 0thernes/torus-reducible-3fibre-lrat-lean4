@@ -1,0 +1,15 @@
+.lake/
+build_verify_export.ndjson
+build_nanoda_config.json
+dist/pages/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+__pycache__/
+*.pyc
+*.exe
+*.pdb
+*.o

@@ -1,0 +1,15 @@
+name = "TorusLRAT"
+version = "1.0.0"
+defaultTargets = ["TorusLRAT", "PalomarSolution", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "TorusLRAT"
+
+[[lean_lib]]
+name = "PalomarChallenge"
+
+[[lean_lib]]
+name = "PalomarSolution"
+
+[[lean_lib]]
+name = "VerifyAxioms"

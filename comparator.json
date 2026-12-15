@@ -1,0 +1,16 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "PalomarChallenge.target_uncond_peeling_round_bound",
+    "PalomarChallenge.target_sat_soundness_z5x5_and_z3x3x3",
+    "PalomarChallenge.target_four_torus_witnesses",
+    "PalomarChallenge.target_torus15_quotient_rigidity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

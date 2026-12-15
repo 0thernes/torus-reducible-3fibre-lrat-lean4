@@ -1,0 +1,77 @@
+{
+  "project": "08_Torus_Reducible_3Fibre_LRAT_Lean4",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "module": "PalomarSolution",
+  "exported_decls": [
+    "PalomarChallenge.target_uncond_peeling_round_bound",
+    "PalomarChallenge.target_sat_soundness_z5x5_and_z3x3x3",
+    "PalomarChallenge.target_four_torus_witnesses",
+    "PalomarChallenge.target_torus15_quotient_rigidity",
+    "TorusLRAT.reducible_hereditary",
+    "TorusLRAT.peel_rounds_le_card_sub_one",
+    "TorusLRAT.reducible_exact_size_subset",
+    "TorusLRAT.uncond_sat_encoding_sound",
+    "TorusLRAT.reducible_of_elim_order",
+    "TorusLRAT.sat_sound_z5x5_K11",
+    "TorusLRAT.sat_sound_z3x3x3_K10",
+    "TorusLRAT.witness_z5x5_certified",
+    "TorusLRAT.witness_z3x3x3_certified",
+    "TorusLRAT.witness_z3_x_z5x5_certified",
+    "TorusLRAT.witness_z3x3x9_certified",
+    "TorusLRAT.torus15_upper_82",
+    "TorusLRAT.torus15_size82_classification",
+    "TorusLRAT.torus15_size81_ten_le_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "kernels_passed": 6,
+  "kernels_total": 6,
+  "all_ok": true,
+  "results": {
+    "1_lean_lake_build": {
+      "ok": true,
+      "rc": 0,
+      "sec": 18.39
+    },
+    "axiom_audit": {
+      "ok": true,
+      "count": 18,
+      "forbidden": [],
+      "sec": 1.74
+    },
+    "2_leanchecker": {
+      "ok": true,
+      "rc": 0,
+      "sec": 66.76
+    },
+    "3_leanchecker_paranoid": {
+      "ok": true,
+      "rc": 0,
+      "sec": 48.69
+    },
+    "leanexport": {
+      "ok": true,
+      "bytes": 15807678,
+      "sec": 1.55,
+      "decls": 18
+    },
+    "4_con_leche": {
+      "ok": true,
+      "rc": 0,
+      "sec": 1.48
+    },
+    "5_con_ron_verified": {
+      "ok": true,
+      "rc": 0,
+      "sec": 1.14
+    },
+    "6_nanoda_bin": {
+      "ok": true,
+      "rc": 0,
+      "sec": 3.02
+    }
+  }
+}

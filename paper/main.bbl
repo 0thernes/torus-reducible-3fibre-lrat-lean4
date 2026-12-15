@@ -1,0 +1,29 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{BloomErdos142}
+Thomas~F. Bloom, \emph{{Erd\H{o}s} problem \#142},
+  \url{https://www.erdosproblems.com/142}, 2026.
+
+\bibitem{Ciracioglu2025}
+Melih {\c{C}}{\i}rac{\i}o{\u{g}}lu, \emph{Reducible sets in discrete tori and
+  density bounds for arithmetic progressions}, Preprint / notes cited in the
+  {Erd\H{o}s} Problem \#142 Formalization Atlas, 2025.
+
+\bibitem{Atlas2026}
+Alexander~Stephen Donahue, \emph{{Erd\H{o}s} problem \#142 formalization
+  atlas}, \url{https://github.com/0thernes/erdos-142-atlas}, 2026.
+
+\bibitem{TanHeuleMyreen2021}
+Yong~Kiam Tan, Marijn J.~H. Heule, and Magnus~O. Myreen, \emph{{cake\_lpr}:
+  Verified propagation redundancy checking in {CakeML}}, Tools and Algorithms
+  for the Construction and Analysis of Systems (TACAS 2021), Lecture Notes in
+  Computer Science, vol. 12652, Springer, 2021, pp.~223--241.
+
+\end{thebibliography}

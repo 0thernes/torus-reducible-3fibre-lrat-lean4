@@ -1,0 +1,30 @@
+{
+  "title": "HOL4/cake_lpr-Certified 2D/3D Torus Reducible Bounds, Exact 3-Fibre Obstructions, Unconditional SAT Soundness & (Z/15)^2 Quotient Rigidity in Lean 4.35.0",
+  "upload_type": "software",
+  "description": "Machine-checked research artifact for Erdos Problem #142 sub-frontier: HOL4/cake_lpr-Certified 2D/3D Torus Reducible Bounds, Exact 3-Fibre Obstructions, Unconditional SAT Soundness & (Z/15)^2 Quotient Rigidity in Lean 4.35.0. Erdos Problem #142 itself remains open. See README.md, CLAIMS.md, LIMITATIONS.md, and CHECKSUMS.sha256 for complete verification boundaries.",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "version": "1.0.0",
+  "keywords": [
+    "Erdos Problem 142",
+    "reducible sets",
+    "discrete tori",
+    "cake_lpr",
+    "LRAT",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/torus-reducible-3fibre-lrat-lean4",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

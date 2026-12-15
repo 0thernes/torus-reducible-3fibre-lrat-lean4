@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "HOL4/cake_lpr-Certified 2D/3D Torus Reducible Bounds, Exact 3-Fibre Obstructions, Unconditional Parallel-Peeling SAT Soundness, and (Z/15)^2 Quotient Rigidity in Lean 4"
+message: "If you use this software, Lean 4 formalization, or HOL4/cake_lpr LRAT certificates, please cite it as below."
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+version: 1.0.0
+date-released: "2026-12-15"
+license: "Apache-2.0"
+url: "https://github.com/0thernes/torus-reducible-3fibre-lrat-lean4"
+repository-code: "https://github.com/0thernes/torus-reducible-3fibre-lrat-lean4"
+keywords:
+  - "Erdos Problem 142"
+  - "reducible sets"
+  - "torus arithmetic progressions"
+  - "LRAT proof checking"
+  - "cake_lpr"
+  - "Lean 4"
+  - "formal verification"

@@ -1,0 +1,113 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}
+\newcommand{\ub}{\_\allowbreak}
+\emergencystretch=1.5em
+
+\title[Certified 2D/3D Torus Reducible Bounds, 3-Fibre Obstructions, and $(\mathbb{Z}/15)^2$ Rigidity]{HOL4/\code{cake\_lpr}-Certified 2D/3D Torus Reducible Bounds, Exact 3-Fibre Obstructions, Unconditional Parallel-Peeling SAT Soundness, and $(\mathbb{Z}/15)^2$ Quotient Rigidity in Lean~4}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Code, HOL4/\code{cake\_lpr} LRAT certificates, and machine-checked Lean~4 proofs: Apache-2.0. AI assistance disclosure: Orbit-reduction engines, SAT encoders, Lean~4 formalization scaffolding, and LaTeX typesetting were assisted by large-language-model tooling; every Lean theorem was verified by Lean~4.35.0 and independent proof checkers with standard axioms only, both base UNSAT proofs were verified by HOL4-certified \code{cake\_lpr}, and both 3-fibre obstructions were independently replicated in Rust and C++20.}
+\date{December 15, 2026}
+\subjclass[2020]{Primary 11B25, 05D10; Secondary 03B35, 68V20, 68T20}
+\keywords{Erd\H{o}s Problem \#142, reducible sets, discrete tori, LRAT proof checking, cake\_lpr, Lean 4, quotient rigidity}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\begin{document}
+\begin{abstract}
+A subset $S$ of a finite odd-order abelian group $G$ is \emph{reducible} (in the sense of \c{C}\i rac\i o\u{g}lu's midpoint-peeling framework related to Erd\H{o}s Problem~\#142) if iterating the parallel-peeling operator $P(S) := \{v \in S : \exists u \ne w \in S,\ u + w = 2v\}$ reaches the empty set in finitely many rounds. Let $M(G)$ denote the maximum cardinality of a reducible subset of $G$. We establish an end-to-end machine-checked foundation across 2D and 3D discrete tori combining zero-Mathlib Lean~4.35.0 proofs, HOL4-verified \code{cake\ub lpr} LRAT refutations, and dual independent Rust/C++20 orbit engines:
+(i)~inside zero-Mathlib Lean~4.35.0, we prove unconditionally that reducibility is hereditary, every reducible set of size $K \ge 2$ empties within $R = K - 1$ parallel rounds (\code{peel\ub rounds\ub le\ub card\ub sub\ub one}), and any translation-invariant midpoint system admits a sound translation-to-$0$ SAT reduction (\code{uncond\ub sat\ub encoding\ub sound}), formally grounding our \code{cake\ub lpr}-verified (\code{s VERIFIED UNSAT}) certificates for $M((\mathbb{Z}/5)^2) = 10$ ($88{,}000$ maximal sets, $9$ $\mathrm{AGL}(2,5)$ orbits) and $M((\mathbb{Z}/3)^3) = 9$ ($2{,}106$ maximal sets, $2$ fibre-fixing $\mathrm{Aut}(3,3,9)$ orbits);
+(ii)~we determine two exact 3-fibre group capacities via kernel-certified Lean~4 witnesses and dual independent Rust and C++20 orbit proofs: $M(\mathbb{Z}/3 \times (\mathbb{Z}/5)^2) = 28$ (ruling out $(10,10,10)$ and $(10,10,9)$) and $M(\mathbb{Z}/3 \times \mathbb{Z}/3 \times \mathbb{Z}/9) = 26$ (ruling out $(9,9,9)$ while exhibiting $1{,}012$ solutions at $(9,9,8)$, thereby proving $26/81 > 25/81$); and
+(iii)~inside Lean~4.35.0 we prove \emph{Quotient Rigidity} on $(\mathbb{Z}/15)^2 = (\mathbb{Z}/3)^2 \times (\mathbb{Z}/5)^2$: the $(10,28)$ fibre and affine-line bounds force $M((\mathbb{Z}/15)^2) \le 82$, restrict every hypothetical size-$82$ set to exactly two fibre multisets --- $(10, 9^8)$ or $(10,10,8,9^6)$ with $\{10,10,8\}$ collinear --- and restrict every size-$81$ set to at most three size-$10$ fibres. Erd\H{o}s Problem~\#142 itself remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction and Frontier Context}
+Let $G$ be a finite abelian group of odd order. An element $v \in S \subseteq G$ is \emph{blocked} in $S$ if there exist distinct $u, w \in S$ with $u + w = 2v$ (equivalently $u \ne v$ and $2v - u \in S$, since $|G|$ is odd); otherwise $v$ is \emph{free}. The parallel-peeling map $P(S) := \{v \in S : v \text{ is blocked in } S\}$ removes all free elements simultaneously, and $S$ is \emph{reducible} if $P^m(S) = \emptyset$ for some $m \ge 0$. Clearly every $3$-AP-free subset of $G$ peels in one round, so $r_3(G) \le M(G)$, while $M(G)$ sits directly above $r_3(G)$ in the local-obstruction hierarchy surrounding Erd\H{o}s Problem~\#142~\cite{BloomErdos142} and \c{C}\i rac\i o\u{g}lu's higher-dimensional reducible density constants $v_2 \le 9/25$ and $v_3 \le 25/81$~\cite{Ciracioglu2025,Atlas2026}.
+
+Establishing fully audited exact values of $M(G)$ --- and probing whether $M((\mathbb{Z}/15)^2) < 81$ or a $3$-dimensional torus beats $25/81$ (Dossier Point~22 and Structural Hole~\#37) --- requires closing two distinct gaps: (a)~formally proving that bounded-round, symmetry-broken SAT encodings are sound without hidden round-depth assumptions, and (b)~combining exact base-group refutations with 3-fibre product obstructions and affine-plane quotient rigidity. Table~\ref{tab:summary} summarizes our certified results.
+
+\begin{table}[ht]
+\centering
+\caption{Certified 2D/3D torus reducible capacities, exact censuses, and quotient rigidity.}
+\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Group $G$ & $|G|$ & $M(G)$ & Density & Verification Stack \\
+\midrule
+$(\mathbb{Z}/5)^2$ & $25$ & \textbf{10} & $0.400000$ & Lean 4 witness + SAT sound. + \code{cake\_lpr} UNSAT + Rust/C++20 \\
+$\mathbb{Z}/3 \times (\mathbb{Z}/5)^2$ & $75$ & \textbf{28} & $0.373333$ & Lean 4 size-28 witness + dual Rust \& C++20 orbit proofs \\
+$(\mathbb{Z}/3)^3$ & $27$ & \textbf{9} & $0.333333$ & Lean 4 witness + SAT sound. + \code{cake\_lpr} UNSAT + Rust/C++20 \\
+$\mathbb{Z}/3 \times \mathbb{Z}/3 \times \mathbb{Z}/9$ & $81$ & \textbf{26} & \textbf{0.320988} ($>25/81$) & Lean 4 size-26 witness + dual Rust \& C++20 orbit proofs \\
+$(\mathbb{Z}/15)^2$ quotient & $225$ & $\le 82$ & $\le 0.364444$ & Lean 4.35.0 Quotient Rigidity (2 profiles at $82$; $c_{10} \le 3$ at $81$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Honest Verification Boundary]
+We strictly separate kernel-proved, HOL4/\code{cake\ub lpr}-checked, and dual-engine claims:
+\begin{enumerate}
+  \item \textbf{Zero-Mathlib Lean~4.35.0 (6/6 independent kernels, standard axioms only):} proves hereditariness, exact-size downward closure, the $R = K-1$ round bound, translation-to-$0$ SAT soundness instantiated on $(\mathbb{Z}/5)^2$ ($K=11, R=10$) and $(\mathbb{Z}/3)^3$ ($K=10, R=9$), all four concrete maximal witnesses (sizes $10, 9, 28, 26$), and all three $(\mathbb{Z}/15)^2$ quotient rigidity theorems.
+  \item \textbf{HOL4-verified \code{cake\ub lpr}~\cite{TanHeuleMyreen2021}:} independently verifies \code{s VERIFIED UNSAT} for both unconditional refutation certificates \code{certs/z5x5\ub K11\ub uncond.lrat} ($1.88$~MB) and \code{certs/z3x3x3\ub K10\ub uncond.lrat} ($721$~KB), establishing $M(5,2) \le 10$ and $M(3,3,3) \le 9$.
+  \item \textbf{Dual Independent Orbit Engines (Rust + C++20):} both 3-fibre upper obstructions --- $(10,10,10)$ and $(10,10,9)$ impossible in $\mathbb{Z}/3 \times (\mathbb{Z}/5)^2$, and $(9,9,9)$ impossible in $\mathbb{Z}/3 \times \mathbb{Z}/3 \times \mathbb{Z}/9$ --- are certified by two independent implementations (\code{engine/torus5\ub fast.rs}, \code{engine/z339\ub fast.rs} in Rust and \code{engine/torus\ub verify.cpp} in C++20). Monolithic LRAT proofs for 75- and 81-element 3-fibre products remain open. Erd\H{o}s Problem~\#142 itself remains open.
+\end{enumerate}
+\end{remark}
+
+\section{Unconditional Parallel-Peeling Soundness in Lean 4.35.0}
+Naive bounded-round SAT encodings of $M(G) < K$ impose an upper cap $R$ on the number of parallel peeling rounds; if $R$ is chosen heuristically, UNSAT only rules out sets peeling in $\le R$ rounds. In \code{TorusLRAT/PeelingSoundness.lean}, we eliminate this loophole unconditionally over any finite set $\mathrm{Fin}\,n$ equipped with an irreflexive midpoint predicate $\mathrm{mid}(u,v,w)$ ($u \ne v$, $w \ne v$, $u \ne w$):
+
+\begin{theorem}[Unconditional SAT Encoding Soundness, \code{uncond\ub sat\ub encoding\ub sound}]\label{thm:sound}
+Let $\mathrm{mid} : \mathrm{Fin}\,n \to \mathrm{Fin}\,n \to \mathrm{Fin}\,n \to \mathrm{Bool}$ ($n > 0$) be irreflexive and translation-transitive (for every $x_0 \in \mathrm{Fin}\,n$ there exists a $\mathrm{mid}$-preserving bijection $(f, g)$ with $g(0) = x_0$). Let $K \ge 2$. If there exists \emph{any} reducible subset $S \subseteq \mathrm{Fin}\,n$ with $|S| \ge K$, then there exists a subset $T' \subseteq \mathrm{Fin}\,n$ satisfying:
+\begin{enumerate}
+  \item $|T'| = K$ (exact cardinality via hereditariness \code{reducible\ub exact\ub size\ub subset});
+  \item $0 \in T'$ and $0 \notin P(T')$ ($0$ is peeled at Round~$0$, by translating any free element $x_0 \in T$ to $0$);
+  \item $P^{K-1}(T') = \emptyset$ (every element peels within $R = K - 1$ parallel rounds).
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof sketch]
+By \code{peelIter\ub card\ub decay}, if $P^r(T)$ is nonempty then $|P^r(T)| + r \le |T|$ because each nonempty iterate of a reducible set strictly shrinks. At $r = K - 2$, either $P^{K-2}(T) = \emptyset$ or $|P^{K-2}(T)| \le 2$; since irreflexivity requires three pairwise distinct points to block an element (\code{peelStep\ub empty\ub of\ub card\ub le\ub two}), $P^{K-1}(T) = P(P^{K-2}(T)) = \emptyset$. Shifting a Round-$0$ free element $x_0 \in T$ to $0$ preserves cardinality and commutes with $P$ (\code{peelIter\ub pullback}).
+\end{proof}
+
+Instantiating Theorem~\ref{thm:sound} on $(\mathbb{Z}/5)^2$ ($K=11, R=10$, \code{sat\ub sound\ub z5x5\ub K11}) and $(\mathbb{Z}/3)^3$ ($K=10, R=9$, \code{sat\ub sound\ub z3x3x3\ub K10}) formally guarantees that UNSAT of our DIMACS CNFs (\code{z5x5\ub K11\ub uncond.cnf}: $525$ variables, $3{,}744$ clauses; \code{z3x3x3\ub K10\ub uncond.cnf}: $513$ variables, $3{,}883$ clauses) proves $M((\mathbb{Z}/5)^2) \le 10$ and $M((\mathbb{Z}/3)^3) \le 9$. Running CaDiCaL (\code{--lrat --no-binary}) and checking both ASCII LRAT proofs with HOL4-verified \code{cake\ub lpr} returns \code{s VERIFIED UNSAT} in $0.43$~s and $0.29$~s respectively.
+
+\section{Exact 3-Fibre Obstructions and Kernel-Certified Maximal Witnesses}
+To certify maximal reducible witnesses inside the Lean~4 kernel without $O(n^3)$ reduction overhead, \code{TorusLRAT/WitnessesAndQuotient.lean} proves \code{reducible\ub of\ub elim\ub order}: any duplicate-free elimination ordering $L = [x_0, \dots, x_{m-1}]$ in which each $x_i$ is unblocked in $\{x_i, \dots, x_{m-1}\}$ implies $P^m(\mathrm{ofList}\,L) = \emptyset$ and $|L| = m$. This certifies all four concrete maximal witnesses in milliseconds across all six Lean~4.35.0 kernels:
+\begin{itemize}
+  \item $M((\mathbb{Z}/5)^2) = 10$: witness $\{0,1,2,6,7,8,10,11,12,15\}$ (peels in $4$ parallel rounds); exact census yields $88{,}000$ size-$10$ sets ($9$ $\mathrm{AGL}(2,5)$ orbits), $313{,}500$ size-$9$, $421{,}500$ size-$8$, $0$ size-$11$.
+  \item $M(\mathbb{Z}/3 \times (\mathbb{Z}/5)^2) = 28$: fibre-split witness of profile $(10,10,8)$ (peels in $13$ parallel rounds); dual independent Rust and C++20 orbit engines over all $25{,}840$ stabilizer-reduced $(f_0, f_1)$ pairs prove both $(10,10,10)$ and $(10,10,9)$ impossible.
+  \item $M((\mathbb{Z}/3)^3) = 9$: witness $\{0,3,4,7,10,11,12,13,18\}$ (peels in $1$ round, a cap in $\mathbb{F}_3^3$); exact census yields $2{,}106$ size-$9$ sets ($2$ fibre-fixing $\mathrm{Aut}(3,3,9)$ orbits), $63{,}180$ size-$8$, $0$ size-$10$.
+  \item $M(\mathbb{Z}/3 \times \mathbb{Z}/3 \times \mathbb{Z}/9) = 26$: fibre-split witness of profile $(9,9,8)$ (peels in $12$ parallel rounds); dual Rust and C++20 orbit engines over all $24$ reduced $(f_0, f_1)$ pairs prove $(9,9,9)$ has $0$ solutions while $(9,9,8)$ has $1{,}012$ solutions. Since $26/81 \approx 0.320988 > 25/81 \approx 0.308642$, this rules out $\mathbb{Z}/3 \times \mathbb{Z}/3 \times \mathbb{Z}/9$ as a $v_3 < 25/81$ breaker.
+\end{itemize}
+
+In addition, our iterated local search census (\code{engine/torus\ub ils.rs}, \code{torus\ub ils2.rs}) establishes constructive lower bounds ruling out several neighboring tori from beating $9/25$ or $25/81$: $M(9,9) \ge 30$ ($0.3704 > 9/25$), $M(11,11) \ge 44$ ($0.3636 > 9/25$), $M(9,15) \ge 56$ ($0.4148 > 9/25$), $M(3,3,15) \ge 42$ ($0.3111 > 25/81$), along with $M(15,15) \ge 76$ ($0.3378$), $M(3,3,21) \ge 55$ ($0.2910$), $M(5,5,5) \ge 36$ ($0.2880$), and $M(3,9,9) \ge 66$ ($0.2716$).
+
+\section{Quotient Rigidity on \texorpdfstring{$(\mathbb{Z}/15)^2$}{(Z/15)\textasciicircum 2}}
+By the Chinese Remainder Theorem, $(\mathbb{Z}/15)^2 \cong (\mathbb{Z}/3)^2 \times (\mathbb{Z}/5)^2$ decomposes into $9$ fibres $F_0, \dots, F_8 \cong (\mathbb{Z}/5)^2$ indexed by the affine plane $\mathrm{AG}(2,3) = (\mathbb{Z}/3)^2$. Every affine line $L = \{i,j,k\} \subset (\mathbb{Z}/3)^2$ (there are $12$ lines: $3$ rows, $3$ columns, $3$ main diagonals, $3$ anti-diagonals) lifts to a subgroup coset $L \times (\mathbb{Z}/5)^2 \cong \mathbb{Z}/3 \times (\mathbb{Z}/5)^2$. By hereditariness, any reducible set $S \subseteq (\mathbb{Z}/15)^2$ has fibre sizes $f_i := |S \cap F_i|$ satisfying $f_i \le M(5,2) = 10$ and $f_i + f_j + f_k \le M(\mathbb{Z}/3 \times (\mathbb{Z}/5)^2) = 28$ on all $12$ lines (\code{ValidZ15FibreProfile}).
+
+\begin{theorem}[$(\mathbb{Z}/15)^2$ Quotient Rigidity, Lean~4.35.0]\label{thm:z15}
+Let $(f_0, \dots, f_8)$ satisfy \code{ValidZ15FibreProfile}. Then:
+\begin{enumerate}
+  \item \textbf{Upper Bound (\code{torus15\ub upper\ub 82}):} $\sum_{i=0}^8 f_i \le 82$.
+  \item \textbf{Exact Size-$82$ Classification (\code{torus15\ub size82\ub classification}):} If $\sum_{i=0}^8 f_i = 82$, then every $f_i \in \{8,9,10\}$ and the multiset of fibre sizes is \emph{exclusively} either $(10, 9^8)$ or $(10, 10, 8, 9^6)$ (with the two $10$s and the $8$ collinear).
+  \item \textbf{Size-$81$ Bound (\code{torus15\ub size81\ub ten\ub le\ub 3}):} If $\sum_{i=0}^8 f_i = 81$ (the $9/25$ threshold $81/225$), then at most three fibres equal $10$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For any fibre $i$ with $f_i = 10$, summing the four affine lines through $i$ yields $3 f_i + \sum_{j=0}^8 f_j \le 4 \cdot 28 = 112$, forcing $\sum f_j \le 82$; if no fibre equals $10$, then $\sum f_j \le 9 \cdot 9 = 81$. At $\sum f_j = 82$, at least one $f_i = 10$, forcing every line through $i$ to sum to $28$ and hence every $f_j \ge 8$. Moreover, whenever $f_a = f_b = 10$ on a line $\{a,b,c\}$, we have $f_c \le 8$; a finite $512$-state Boolean check (\code{ten\ub count\ub bounds\ub bool}) certifies that any collinearity-free set of tens attaining the induced fibre-cap sum $\ge 82$ (resp.\ $\ge 81$) has cardinality $\le 2$ (resp.\ $\le 3$).
+\end{proof}
+
+\section{Six-Kernel Audit and Negative Tamper Verification}
+All $18$ exported theorems and all four Palomar targets (\code{PalomarSolution.lean}, \code{comparator.json}) pass \code{VerifyAxioms.lean} strictly within standard axioms and pass all six independent Lean~4.35.0 checkers (\code{lean}, \code{leanchecker --fresh}, \code{leanchecker-paranoid --fresh}, \code{con-leche --verified}, \code{con-ron --verified}, \code{nanoda\ub bin}). Four negative tamper tests (\code{scripts/tamper\ub test.py}) confirm that: (i)~all $15$ size-$11$ extensions of the $(\mathbb{Z}/5)^2$ witness fail peeling; (ii)~all $18$ size-$10$ extensions of the $(\mathbb{Z}/3)^3$ witness fail peeling; (iii)~HOL4-verified \code{cake\ub lpr} rejects a truncated/corrupted LRAT proof; and (iv)~the Lean~4.35.0 kernel rejects a false size-$83$ fibre profile on $(\mathbb{Z}/15)^2$.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}
