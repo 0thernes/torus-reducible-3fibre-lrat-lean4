@@ -1,0 +1,24 @@
+name: Verify Lean 4.35.0 & Axioms
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build TorusLRAT, PalomarSolution, VerifyAxioms & Audit Axioms
+        run: |
+          lake build TorusLRAT PalomarSolution VerifyAxioms
+          OUT=$(lake env lean VerifyAxioms.lean)
+          echo "$OUT"
+          echo "$OUT" | grep -q "depends on axioms:\|does not depend on any axioms"
+          ! echo "$OUT" | grep -qE "sorryAx|ofReduceBool|trustCompiler"
