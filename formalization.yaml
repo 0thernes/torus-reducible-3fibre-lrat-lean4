@@ -21,11 +21,9 @@ project:
   authors:
     - name: "Alexander Stephen Donahue"
       github: "0thernes"
-      orcid: "0009-0006-8168-9648"
   responsible_maintainers:
     - name: "Alexander Stephen Donahue"
       github: "0thernes"
-      orcid: "0009-0006-8168-9648"
   license: "Apache-2.0"
 
 classification:
