@@ -4,8 +4,9 @@
 - **Affiliation:** Independent Researcher, Spokane, Washington, USA
 - **Contact / Web / GitHub:** `0_0@0thernes.art` · `https://0thernes.art` · `https://github.com/0thernes`
 - **License:** Apache-2.0
+- **Archival Provenance:** Zenodo Concept DOI [`10.5281/zenodo.25246177`](https://doi.org/10.5281/zenodo.25246177) (v1.0.1 Version DOI [`10.5281/zenodo.25246178`](https://doi.org/10.5281/zenodo.25246178), archiving the GitHub release bundle with Lean sources, HOL4/`cake_lpr` UNSAT proofs, Rust/C++20 verifiers, and unrefereed PDF/LaTeX preprint) · Software Heritage `swh:1:snp:6d22ab9499a7c01cba6e65cf022b2989081613db` · OpenAIRE `od______2659::1afcebef290762b8a13304cf96b82206`
 - **Dossier Target:** Point 22 & Structural Hole #37 (2D/3D torus reducible sets `v_2`, `v_3` and `(Z/15)^2` frontier)
-- **Erdős Problem #142 Status:** **OPEN.** This standalone artifact certifies exact finite 2D/3D torus reducible capacities, formal SAT soundness, HOL4/`cake_lpr` UNSAT proofs, and `(Z/15)^2` quotient rigidity; it does not resolve Erdős Problem #142.
+- **Erdős Problem #142 Status:** **OPEN.** Unrefereed preprint and machine-checked formalization (no peer-reviewed journal DOI). This standalone artifact certifies exact finite 2D/3D torus reducible capacities, formal SAT soundness, HOL4/`cake_lpr` UNSAT proofs, and `(Z/15)^2` quotient rigidity; it does not resolve Erdős Problem #142.
 
 ## Breakthrough Summary
 
@@ -21,7 +22,7 @@
 
 - `TorusLRAT/PeelingSoundness.lean` — Unconditional zero-Mathlib Lean 4.35.0 proofs of hereditariness, exact-size downward closure, the `R = K - 1` parallel-peeling round bound, and translation-to-0 SAT soundness.
 - `TorusLRAT/WitnessesAndQuotient.lean` — Direct SAT soundness instances for `(Z/5)^2` & `(Z/3)^3`, kernel-certified maximal reducible witnesses of sizes `10, 9, 28, 26`, and exact `(Z/15)^2` quotient rigidity theorems (`<= 82`, size-`82` classification, size-`81` `c10 <= 3`).
-- `TorusLRAT.lean`, `PalomarChallenge.lean`, `PalomarSolution.lean`, `VerifyAxioms.lean`, `comparator.json`, `kernel_audit_6kernels.json` — Palomar-ready formalization verified across 6 independent Lean 4.35.0 kernels.
+- `TorusLRAT.lean`, `PalomarChallenge.lean`, `PalomarSolution.lean`, `VerifyAxioms.lean`, `comparator.json`, `kernel_audit_6kernels.json` — Palomar-ready formalization (4 compared declarations in zero-import `PalomarChallenge.lean`, 150 lines). Comparator allowlist is `[propext, Classical.choice, Quot.sound]`; live `#print axioms` confirms all 4 compared `PalomarSolution` declarations depend on exact axioms `[propext, Classical.choice, Quot.sound]` (`18` total declarations in `VerifyAxioms.lean`, 4 companion lemmas using `[propext, Quot.sound]` and 14 using `[propext, Classical.choice, Quot.sound]`). Locally verified by Lean 4.35.0 (`lean`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, sharing Lean's kernel) plus three independent external typecheckers (`con-leche`, `con-ron`, `nanoda_bin`); separately verified in Palomar's sandboxed workflow by Lean's kernel, `con-ron`, and `nanoda_bin`.
 - `certs/z5x5_K11_uncond.{cnf,lrat}` & `certs/z3x3x3_K10_uncond.{cnf,lrat}` — HOL4/`cake_lpr`-verified (`s VERIFIED UNSAT`) unconditional refutation proofs.
 - `engine/torus_verify.cpp`, `engine/torus5_fast.rs`, `engine/z339_fast.rs`, `engine/torus_ils.rs` — Dual independent C++20 and Rust exact orbit engines + ILS lower-bound census.
 - `data/torus_witnesses.json` — Complete machine-readable witness & census record.

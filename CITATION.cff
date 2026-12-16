@@ -8,8 +8,9 @@ authors:
     orcid: "https://orcid.org/0009-0006-8168-9648"
     email: "0_0@0thernes.art"
     affiliation: "Independent Researcher, Spokane, Washington, USA"
-version: 1.0.0
-date-released: "2026-12-15"
+version: "1.0.2"
+doi: "10.5281/zenodo.25246177"
+date-released: "2026-12-16"
 license: "Apache-2.0"
 url: "https://github.com/0thernes/torus-reducible-3fibre-lrat-lean4"
 repository-code: "https://github.com/0thernes/torus-reducible-3fibre-lrat-lean4"
