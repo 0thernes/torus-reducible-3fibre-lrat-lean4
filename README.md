@@ -1,5 +1,11 @@
 # Pillar 8: HOL4/`cake_lpr`-Certified 2D/3D Torus Reducible Bounds, Exact 3-Fibre Obstructions, Unconditional SAT Soundness, and `(Z/15)^2` Quotient Rigidity
 
+## Reproduce the cited edition
+
+[Release v1.0.2](https://github.com/0thernes/torus-reducible-3fibre-lrat-lean4/releases/tag/v1.0.2) corresponds to [commit 9ed513d2b7](https://github.com/0thernes/torus-reducible-3fibre-lrat-lean4/tree/9ed513d2b76a5ba75d1120140f8a1d5c95bb5021). The [citation](CITATION.cff) and [release version](VERSION) identify that edition. The version in [lakefile.toml](lakefile.toml) identifies the Lean package and remains 1.0.0. A later checkout can contain editorial changes. For a modified source tree, include its actual commit when reporting a replay.
+
+The deposit links below describe their own archived versions. Automated checks cover the inputs and declarations specified by each verifier. They do not establish research priority or independent peer review.
+
 - **Author:** Alexander Stephen Donahue (`ORCID: 0009-0006-8168-9648`)
 - **Affiliation:** Independent Researcher, Spokane, Washington, USA
 - **Contact / Web / GitHub:** `0_0@0thernes.art` · `https://0thernes.art` · `https://github.com/0thernes`
