@@ -1,0 +1,27 @@
+# Preserve the dedicated proof list and the original checksums.
+# This comparison covers the CI definitions and both lists as well.
+name: Verify current source inventory
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the original list and every tracked file
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --strict --check CHECKSUMS.sha256
+          git ls-files -z -- ':!MANIFEST.sha256' | LC_ALL=C sort -z | xargs -0 -r sha256sum -- > "$RUNNER_TEMP/tracked.sha256"
+          diff -u MANIFEST.sha256 "$RUNNER_TEMP/tracked.sha256"
