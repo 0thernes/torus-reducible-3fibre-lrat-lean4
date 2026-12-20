@@ -1,5 +1,19 @@
 # Pillar 8: HOL4/`cake_lpr`-Certified 2D/3D Torus Reducible Bounds, Exact 3-Fibre Obstructions, Unconditional SAT Soundness, and `(Z/15)^2` Quotient Rigidity
 
+## Verify the Lean dependencies
+
+Four auxiliary declarations use only `propext` and `Quot.sound`. The other 14, including all four comparator targets, also use `Classical.choice`.
+
+Run these commands from the repository root with Lean 4.35.0 and Python 3.11 or later.
+
+```sh
+lake build TorusLRAT PalomarSolution VerifyAxioms
+python3 -B scripts/test_dependencies.py
+python3 -B scripts/check_dependencies.py
+```
+
+The [checker](scripts/check_dependencies.py) requires one exact report for each of 18 declarations in [VerifyAxioms.lean](VerifyAxioms.lean), including the 4 targets in [comparator.json](comparator.json). It fails on a missing or repeated report, a changed dependency set or a failed Lean process. This checks dependencies of these named declarations. Statement comparison and the mathematical interpretation of the hypotheses require separate review.
+
 ## Reproduce the cited edition
 
 [Release v1.0.2](https://github.com/0thernes/torus-reducible-3fibre-lrat-lean4/releases/tag/v1.0.2) corresponds to [commit 9ed513d2b7](https://github.com/0thernes/torus-reducible-3fibre-lrat-lean4/tree/9ed513d2b76a5ba75d1120140f8a1d5c95bb5021). The [citation](CITATION.cff) and [release version](VERSION) identify that edition. The version in [lakefile.toml](lakefile.toml) identifies the Lean package and remains 1.0.0. A later checkout can contain editorial changes. For a modified source tree, include its actual commit when reporting a replay.
@@ -8,7 +22,6 @@ The deposit links below describe their own archived versions. Automated checks c
 
 - **Author:** Alexander Stephen Donahue (`ORCID: 0009-0006-8168-9648`)
 - **Affiliation:** Independent Researcher, Spokane, Washington, USA
-- **Contact / Web / GitHub:** `0_0@0thernes.art` · `https://0thernes.art` · `https://github.com/0thernes`
 - **License:** Apache-2.0
 - **Archival Provenance:** Zenodo Concept DOI [`10.5281/zenodo.25246177`](https://doi.org/10.5281/zenodo.25246177) (v1.0.1 Version DOI [`10.5281/zenodo.25246178`](https://doi.org/10.5281/zenodo.25246178), archiving the GitHub release bundle with Lean sources, HOL4/`cake_lpr` UNSAT proofs, Rust/C++20 verifiers, and unrefereed PDF/LaTeX preprint) · Software Heritage `swh:1:snp:6d22ab9499a7c01cba6e65cf022b2989081613db` · OpenAIRE `od______2659::1afcebef290762b8a13304cf96b82206`
 - **Dossier Target:** Point 22 & Structural Hole #37 (2D/3D torus reducible sets `v_2`, `v_3` and `(Z/15)^2` frontier)
